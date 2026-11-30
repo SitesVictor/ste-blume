@@ -1543,29 +1543,3 @@ footer{padding:50px 24px;background:var(--brown-section);}
 @media(max-width:900px){
   .hero-cover-foto .hero-cover-img{transform:scale(1.12);transform-origin:0% 50%;}
 }
-
-/* Home: "Quem vai cuidar de você" com mais hierarquia */
-.story-rich{max-width:none;}
-.story-rich p{max-width:none;margin-bottom:0;}
-.story-rich .story-hello{font-family:'Fraunces',serif;font-style:normal;font-weight:600;font-size:clamp(1.45rem,2.3vw,1.9rem);line-height:1.2;color:var(--brown-deep);letter-spacing:-0.01em;}
-.story-rich .story-intro{margin-top:14px;font-size:1.08rem;line-height:1.7;color:var(--brown-mid);font-style:normal;font-family:inherit;}
-.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px;}
-.story-stats div{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--ivory-soft);}
-.story-stats strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:2.1rem;line-height:1;color:var(--gold);}
-.story-stats span{display:block;margin-top:8px;font-size:.85rem;line-height:1.35;color:var(--brown-mid);}
-.story-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);}
-.story-cols p{font-size:.97rem;line-height:1.7;color:var(--brown-mid);}
-.story-quote{margin:26px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--gold-soft);font-family:'Fraunces',serif;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--brown-deep);}
-@media(max-width:700px){.story-cols{grid-template-columns:1fr;gap:16px;}.story-stats{gap:10px;}.story-stats strong{font-size:1.8rem;}}
-
-/* Home: "A clínica" com mais hierarquia */
-.name-card{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:8px 0 22px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--ivory-soft);}
-.name-word{text-align:center;padding-right:22px;border-right:1px solid var(--line);}
-.name-word strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:2rem;line-height:1;color:var(--brown-deep);}
-.name-word span{display:block;margin-top:8px;font-family:'Fraunces',serif;font-style:italic;font-size:.9rem;color:var(--clay);white-space:nowrap;}
-.name-card p{margin:0;font-size:.95rem;line-height:1.65;color:var(--brown-mid);}
-.clinic-quote{margin:0 0 22px;font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;line-height:1.5;color:var(--brown-deep);}
-.clinic-first{margin:0 0 24px;padding:16px 18px 16px 52px;position:relative;background:var(--brown-section);color:var(--ivory-soft);border-radius:var(--r-md);font-size:.95rem;line-height:1.6;}
-.clinic-first span{position:absolute;left:18px;top:14px;color:var(--gold-soft);font-size:1.3rem;}
-@media(max-width:700px){.name-card{grid-template-columns:1fr;gap:14px;}.name-word{padding:0 0 14px;border-right:0;border-bottom:1px solid var(--line);text-align:left;}.clinic-quote{font-size:1.1rem;}}
-.story-rich .story-cols p,.story-rich .story-cols p:first-child{font-family:'Work Sans',sans-serif;font-style:normal;font-weight:400;font-size:.97rem;line-height:1.7;color:var(--brown-mid);letter-spacing:0;margin:0;}
