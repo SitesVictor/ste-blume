@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261211a">
+<link rel="stylesheet" href="styles.css?v=20261211d">
 </head>
 <body>
 
@@ -28,7 +28,6 @@
     <a href="index.html" class="active">Início</a>
     <a href="tratamentos.html">Tratamentos</a>
     <a href="faq.html">FAQ</a>
-    <a href="galeria.html">Galeria</a>
   </nav>
   <a href="agendar.html" class="cta">Agendar</a>
 </header>
@@ -133,6 +132,46 @@
     </div>
   </section>
 
+  <section class="g-soft g-home" id="ambiente">
+    <div class="wrap">
+      <div class="gallery-head reveal">
+        <div class="section-label">Ambiente</div>
+        <h2>Nosso espaço</h2>
+        <p>Um lugar calmo e acolhedor, pensado para você se sentir bem.</p>
+      </div>
+      <div class="g-grid g-grid-4">
+        <figure class="g-item" data-group="c"><button type="button" class="g-open" aria-label="Ampliar: Recepção da clínica com o letreiro Ste Blume Beauty Clinic"><img src="img/fotos/recepcao.jpg" alt="Recepção da clínica com o letreiro Ste Blume Beauty Clinic" loading="lazy"></button></figure>
+        <figure class="g-item" data-group="c"><button type="button" class="g-open" aria-label="Ampliar: Sala de atendimento com flores secas"><img src="img/fotos/sala.jpg" alt="Sala de atendimento com flores secas" loading="lazy"></button></figure>
+        <figure class="g-item" data-group="c"><button type="button" class="g-open" aria-label="Ampliar: Bancada e produtos da clínica"><img src="img/fotos/bancada.jpg" alt="Bancada e produtos da clínica" loading="lazy"></button></figure>
+        <figure class="g-item" data-group="c"><button type="button" class="g-open" aria-label="Ampliar: Xícara com a marca Ste Blume"><img src="img/fotos/xicara.jpg" alt="Xícara com a marca Ste Blume" loading="lazy"></button></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Foto ampliada">
+    <button type="button" class="lb-close" aria-label="Fechar">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">&#8249;</button>
+    <figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" aria-label="Próxima foto">&#8250;</button>
+  </div>
+  <script>
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('.g-item')),
+        lb=document.getElementById('lightbox'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),group=[],cur=0,x0=null;
+    function show(n){cur=(n+group.length)%group.length;var im=group[cur].querySelector('img');img.src=im.src;img.alt=im.alt;cap.textContent=im.alt+' \u00b7 '+(cur+1)+' de '+group.length;}
+    function open(el){group=items.filter(function(i){return i.dataset.group===el.dataset.group;});lb.hidden=false;document.body.style.overflow='hidden';show(group.indexOf(el));lb.querySelector('.lb-close').focus();}
+    function close(){lb.hidden=true;document.body.style.overflow='';}
+    items.forEach(function(i){i.querySelector('.g-open').addEventListener('click',function(){open(i);});});
+    lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+    lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+    lb.querySelector('.lb-close').addEventListener('click',close);
+    lb.addEventListener('click',function(e){if(e.target===lb)close();});
+    document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+    lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null;});
+  })();
+  </script>
+
   <section class="contact" id="contato">
     <div class="wrap">
       <div class="contact-banner">
@@ -176,7 +215,6 @@
         <a href="index.html">Início</a>
         <a href="tratamentos.html">Tratamentos</a>
         <a href="faq.html">FAQ</a>
-        <a href="galeria.html">Galeria</a>
         <a href="agendar.html">Agendar</a>
       </div>
       <a class="footer-ig" href="https://www.instagram.com/steblume/" target="_blank" rel="noopener" aria-label="Instagram da Ste Blume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@steblume</span></a>
@@ -193,6 +231,6 @@
   </svg>
 </a>
 
-<script src="script.js?v=20261211a"></script>
+<script src="script.js?v=20261211d"></script>
 </body>
 </html>

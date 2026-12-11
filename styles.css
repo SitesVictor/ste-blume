@@ -1543,3 +1543,10 @@ footer{padding:50px 24px;background:var(--brown-section);}
 @media(max-width:900px){
   .hero-cover-foto .hero-cover-img{transform:scale(1.12);transform-origin:0% 50%;}
 }
+
+/* Home: "Nosso espaço" logo acima da chamada final */
+.g-soft.g-home{margin-top:0;border-bottom:0;}
+/* Home: fotos do espaço menores, em fileira que arrasta para o lado */
+.g-home .g-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:8px 2px 18px;margin-top:20px;scrollbar-width:thin;scrollbar-color:var(--tan) transparent;}
+.g-home .g-grid .g-item{flex:0 0 220px;aspect-ratio:3/4;scroll-snap-align:start;}
+@media(max-width:700px){.g-home .g-grid{gap:10px;}.g-home .g-grid .g-item{flex-basis:44%;}}
